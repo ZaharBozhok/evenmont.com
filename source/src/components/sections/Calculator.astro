@@ -116,6 +116,7 @@ const monthsText = (m: number) =>
       return value;
     };
     let timer = 0;
+    let engaged = false;
     const update = () => {
       const hours = Math.round(num('people') * num('hours') * weeks);
       const dollars = Math.round(hours * num('rate'));
@@ -134,7 +135,13 @@ const monthsText = (m: number) =>
         live.textContent = `About ${hoursOut.value} hours and ${dollarsOut.value} per year.`;
       }, 600);
     };
-    form.addEventListener('input', update);
+    form.addEventListener('input', () => {
+      if (!engaged) {
+        engaged = true;
+        window.posthog?.capture('calculator_engaged');
+      }
+      update();
+    });
     form.addEventListener('submit', (e) => e.preventDefault());
   }
 </script>

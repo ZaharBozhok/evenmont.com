@@ -169,6 +169,8 @@ const steps = [
         const text = `${label(days[day], { weekday: 'long', month: 'long', day: 'numeric' })}, ${b.dataset.time} ET`;
         if (field) field.value = text;
         if (picked) picked.textContent = `Selected: ${text}. Add your details and send the request.`;
+        window.posthog?.capture('booking_time_selected');
+        window.posthog?.logger?.info('booking slot selected', { booking_mode: 'demo' });
       }),
     );
     renderTimes();
@@ -177,6 +179,8 @@ const steps = [
   // Click-to-load facade: the third-party booking iframe loads only when asked for.
   document.querySelectorAll<HTMLElement>('[data-booking-embed]').forEach((box) => {
     box.querySelector('[data-booking-show]')?.addEventListener('click', () => {
+      window.posthog?.capture('booking_calendar_opened');
+      window.posthog?.logger?.info('booking calendar loaded', { booking_mode: 'embedded' });
       const frame = document.createElement('iframe');
       frame.src = box.dataset.src ?? '';
       frame.title = 'Booking calendar';
