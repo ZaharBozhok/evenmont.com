@@ -1,3 +1,11 @@
+import type { PostHog } from 'posthog-js';
+
+declare global {
+  interface Window {
+    posthog?: PostHog;
+  }
+}
+
 /**
  * Forms: inline validation (text + color), honeypot, fetch submit with an inline success
  * state — no page reload. Without JS the form is a plain POST to the form endpoint.
@@ -53,7 +61,11 @@ document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => 
       return;
     }
 
-    const success = () => {
+    const success = (capture = true) => {
+      if (capture) {
+        window.posthog?.capture('lead_form_submitted', { form_name: form.dataset.form });
+        window.posthog?.logger?.info('lead form delivered', { form_name: form.dataset.form });
+      }
       const panel = wrap?.querySelector<HTMLElement>('[data-form-success]');
       if (!panel) return;
       form.hidden = true;
@@ -62,7 +74,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => 
     };
 
     const data = new FormData(form);
-    if (data.get('website')) return success(); // honeypot: quietly drop bots
+    if (data.get('website')) return success(false); // honeypot: quietly drop bots
 
     const button = form.querySelector<HTMLButtonElement>('[type="submit"]');
     if (form.dataset.demo !== undefined) {
@@ -90,6 +102,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => 
       if (!response.ok) throw new Error(String(response.status));
       success();
     } catch {
+      window.posthog?.logger?.warn('lead form delivery failed', { form_name: form.dataset.form });
       if (status) status.textContent = 'Something went wrong. Please try again in a minute, or email us.';
     } finally {
       button?.removeAttribute('aria-disabled');

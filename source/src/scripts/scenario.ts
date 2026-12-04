@@ -46,7 +46,9 @@ if (root) {
       },
       reduced ? 0 : 150,
     );
-    orderCases(tabs[index].dataset.scenario ?? '');
+    const scenario = tabs[index].dataset.scenario;
+    window.posthog?.capture('scenario_selected', scenario ? { scenario } : undefined);
+    orderCases(scenario ?? '');
   };
 
   tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));

@@ -11,6 +11,7 @@ import '../styles/theme.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PostHog from '../components/posthog.astro';
 import StickyCta from '../components/StickyCta.astro';
 import { clientNav, ctas, partnerNav, prerelease, settings, whiteLabelNav, type Cta, type Mood, type NavItem } from '../lib/site';
 
@@ -105,6 +106,7 @@ const organization = {
 
     <!-- Progressive enhancement flag, set before first paint (no flash, no layout shift). -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <PostHog />
 
     {
       /* Analytics slot for a cookieless tool — disabled until settings.analytics.enabled is true. */
@@ -123,6 +125,18 @@ const organization = {
     {sticky && <StickyCta label={sticky.label} href={sticky.href} />}
     <script>
       import '../scripts/animate';
+
+      document.addEventListener('click', (event) => {
+        const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
+        if (!link) return;
+
+        const destination = new URL(link.href, window.location.href);
+        if (link.hasAttribute('download')) {
+          window.posthog?.capture('document_downloaded', { document_path: destination.pathname }, { send_instantly: true });
+        } else if (destination.origin !== window.location.origin && /^https?:$/.test(destination.protocol)) {
+          window.posthog?.capture('outbound_link_clicked', { destination_domain: destination.hostname }, { send_instantly: true });
+        }
+      });
     </script>
   </body>
 </html>
