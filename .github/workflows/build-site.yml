@@ -43,8 +43,8 @@ jobs:
       INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
       # PostHog (EU cloud). Astro inlines PUBLIC_* variables at build time, so they must be set
       # here, not only in a local .env. The project token is public by design (it ships in the
-      # page). Without it the site is built with PostHog switched off.
-      PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.PUBLIC_POSTHOG_PROJECT_TOKEN }}
+      # page). Repository variables of the same name override these defaults.
+      PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.PUBLIC_POSTHOG_PROJECT_TOKEN || 'phc_CRZAzwe8dzuib3Aji5Y3B9HjsnoDWT6airQueEKhPFft' }}
       PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com' }}
     steps:
       - uses: actions/checkout@v5
