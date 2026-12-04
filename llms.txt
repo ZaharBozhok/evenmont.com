@@ -1,0 +1,33 @@
+# Evenmont
+
+> Evenmont is a finance-first Odoo implementation company for growing US businesses — service firms, distributors and manufacturers. It implements Odoo ERP (sales, inventory, manufacturing, projects and accounting in one system) in fixed-price phases, with the client’s accountant in the loop.
+
+- Operator: Evenmont is a registered business name of JITO LTD, a company registered in Cyprus.
+- Market served: companies in the United States; calls during US business hours.
+- How projects run: Fit call → Blueprint → Build → Go-live → Keep.
+- Contact: hello@evenmont.com · book a fit call at https://evenmont.com/book
+- Odoo is a trademark of Odoo S.A.
+
+## Services
+
+- [Odoo for services & projects firms](https://evenmont.com/services): Odoo for agencies, consultancies and professional services firms: margin by project, invoices from timesheets, contractor payouts. Fixed-price phases.
+- [Odoo for distribution & e-commerce](https://evenmont.com/distribution): Odoo for wholesalers, importers and e-commerce brands: real-time stock, real unit costs, faster shipping — with your accountant in the loop.
+- [Odoo for light manufacturing](https://evenmont.com/manufacturing): Odoo for assembly and make-to-order manufacturers: bills of materials, work orders, real unit costs and lot traceability, connected to sales and the books.
+- [Partner program for CPAs and bookkeepers](https://evenmont.com/partners): refer a client or co-deliver Odoo projects; the accountant keeps the client.
+- [White-label Odoo delivery for agencies](https://evenmont.com/partners/white-label): custom modules, integrations, migrations and US accounting setup under the agency's brand.
+
+## Company
+
+- [About Evenmont](https://evenmont.com/about)
+- [Security & data](https://evenmont.com/security): where client data lives, access, backups, NDA and GDPR.
+- [Pricing and process](https://evenmont.com/#pricing)
+- [Book a fit call](https://evenmont.com/book)
+
+## Case studies
+
+- [Animal life sciences: order to lab in one day](https://evenmont.com/cases/animal-life-sciences-lab): An animal life sciences company replaced paper folders and four legacy tools with Odoo 19 and starts lab work within one business day of an order.
+
+## Optional
+
+- [Legal notice](https://evenmont.com/legal)
+- [Sitemap](https://evenmont.com/sitemap.xml)
